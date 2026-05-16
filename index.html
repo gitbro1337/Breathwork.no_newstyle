@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1330" />
+  <meta name="color-scheme" content="dark" />
+  <title>Breathwork.no — The doorway. Educational, experiential, existential.</title>
+  <meta name="description" content="Breathwork.no is Norway's portal for breathwork. Three doorways into one practice and the life around it: educational, experiential, existential." />
+  <link rel="canonical" href="https://breathwork.no/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Breathwork.no — The doorway." />
+  <meta property="og:description" content="Three pillars into one practice: educational, experiential, existential. Norway's portal for breathwork and the life that grows around it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://breathwork.no" />
+  <meta property="og:site_name" content="Breathwork.no" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Breathwork.no — The doorway." />
+  <meta name="twitter:description" content="Three pillars into one practice. Educational, experiential, existential." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Breathwork.no",
+    "url": "https://breathwork.no/",
+    "description": "Norway's portal for breathwork: educational, experiential, existential. Three doorways into one practice.",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Breathwork.no",
+      "url": "https://breathwork.no/",
+      "email": "hello@breathwork.no"
+    }
+  }
+  </script>
+
+  <!-- Fonts: Fraunces (display) + Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon (inline SVG: sun-disc) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='50%25' cy='42%25' r='58%25'><stop offset='0%25' stop-color='%23fff0c8'/><stop offset='52%25' stop-color='%23d4b36a'/><stop offset='100%25' stop-color='%230c1330'/></radialGradient></defs><circle cx='32' cy='32' r='28' fill='url(%23g)'/></svg>" />
+
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Ambient starfield canvas -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- ==========================================
+       PORTAL — the breath gate
+       ========================================== -->
+  <section id="portal" class="portal" aria-label="Breath portal">
+    <div class="portal__inner">
+      <p class="portal__eyebrow" data-reveal>norway</p>
+      <h1 class="portal__title" data-reveal>
+        <span>Welcome to</span>
+        <span class="portal__title-em">Breathwork<span class="nav__dot">.</span>no</span>
+      </h1>
+      <p class="portal__sub" data-reveal>Breathe to continue.</p>
+
+      <div class="orb" aria-live="polite">
+        <svg class="orb__ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8ce8a" />
+              <stop offset="55%" stop-color="#d4b36a" />
+              <stop offset="100%" stop-color="#c9785a" />
+            </linearGradient>
+          </defs>
+          <circle class="orb__track" cx="100" cy="100" r="92" />
+          <circle class="orb__progress" cx="100" cy="100" r="92" />
+          <!-- Integration arcs: on cycle completion, both halves draw slowly
+               from the bottom center up to the top, meeting at "Enter". -->
+          <g class="orb__finish" transform="rotate(90 100 100)">
+            <path class="orb__finish-arc" d="M 100,192 A 92,92 0 0,0 100,8" />
+            <path class="orb__finish-arc" d="M 100,192 A 92,92 0 0,1 100,8" />
+          </g>
+        </svg>
+        <button id="orbBtn" class="orb__btn" type="button" aria-label="Start the breath">
+          <span class="orb__label" id="orbLabel">Breathe&nbsp;in</span>
+          <span class="orb__hint" id="orbHint">tap to begin</span>
+        </button>
+      </div>
+
+      <p class="portal__cycle"><span id="orbCycle">one breath</span></p>
+
+      <button id="skipBtn" class="portal__skip" type="button">skip breath →</button>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MAIN SITE
+       ========================================== -->
+  <main id="site" class="site" hidden>
+    <!-- Top nav -->
+    <header class="nav">
+      <a href="#top" class="nav__brand" aria-label="Breathwork.no home">
+        <span class="nav__mark" aria-hidden="true"></span>
+        <span>Breathwork<span class="nav__dot">.</span>no</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#educational">Educational</a>
+        <a href="#experiential">Experiential</a>
+        <a href="#existential">Existential</a>
+        <a href="#submit">Host</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav__menu" id="navMenu" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__aurora"></div>
+        <div class="hero__grain"></div>
+      </div>
+      <div class="hero__inner">
+        <p class="eyebrow" data-reveal>a portal</p>
+        <h2 class="hero__title" data-reveal>
+          The breath is the shortest <em>path</em><br/>
+          between a body and soul.
+        </h2>
+        <p class="hero__lede" data-reveal>
+          Breath is the entrance. Beyond it: a steadier nervous system, a clearer head, and a circle of people doing the same work.
+          Norway's portal for the practice and the people teaching it.
+        </p>
+        <div class="hero__cta" data-reveal>
+          <a class="btn btn--primary" href="#pillars">See the three doorways</a>
+          <a class="btn btn--ghost btn--question" href="#science">What is Breathwork?</a>
+        </div>
+        <div class="hero__signal" data-reveal>
+          <span>Educational</span>
+          <span>Experiential</span>
+          <span>Existential</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Breathwork -->
+    <section id="about" class="about">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>about breathwork</p>
+        <h3 class="section__title" data-reveal>A technology older than language<br/> and as modern as physics.</h3>
+      </header>
+
+      <div class="about__grid">
+        <article class="about__card" data-reveal>
+          <div class="about__num">01</div>
+          <h4>The body</h4>
+          <p>Different breaths flip different switches. Fast, full breathing shifts blood chemistry toward respiratory alkalosis and primes a charged sympathetic state. Slow, longer exhalations engage the vagus and quiet the system. The body learns flexibility in both directions.</p>
+        </article>
+        <article class="about__card" data-reveal>
+          <div class="about__num">02</div>
+          <h4>The mind</h4>
+          <p>As the breath stretches and steadies, body and thought slow together. Randomised trials show measurable shifts in stress markers, vagal tone and mood. The deeper reports sit outside the numbers.</p>
+        </article>
+        <article class="about__card" data-reveal>
+          <div class="about__num">03</div>
+          <h4>The field</h4>
+          <p>Breath sits between what can be measured and what can only be described. Physiology and the older traditions point at the same thing in different words.</p>
+        </article>
+      </div>
+
+      <div class="about__quote" data-reveal>
+        <blockquote>
+          &ldquo;Breathwork is one of the oldest tools for changing state. This is where to find it in Norway.&rdquo;
+        </blockquote>
+        <cite>— Breathwork.no</cite>
+      </div>
+    </section>
+
+    <!-- Pillars — the three doorways -->
+    <section id="pillars" class="pillars">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>three doorways</p>
+        <h3 class="section__title" data-reveal>Educational <span class="title__amp">·</span> Experiential <span class="title__amp">·</span> Existential.</h3>
+        <p class="section__lede" data-reveal>
+          Three doors into the same practice. The map, the room, or the life around them.
+        </p>
+      </header>
+
+      <div class="pillars__grid">
+        <article class="pillar pillar--educational" data-reveal>
+          <span class="pillar__tag">01 · educational</span>
+          <h4>What we can <em>teach</em>.</h4>
+          <p>The map before the territory. Mechanism, evidence, language and structured paths into the practice.</p>
+          <ul class="pillar__items">
+            <li><a href="#science">Science <span aria-hidden="true">→</span></a></li>
+            <li><a href="#videos">Videos <span aria-hidden="true">→</span></a></li>
+            <li><a href="#courses">Courses <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+
+        <article class="pillar pillar--experiential" data-reveal>
+          <span class="pillar__tag">02 · experiential</span>
+          <h4>What you can <em>step into</em>.</h4>
+          <p>The room, the facilitator, the breath itself. Calendar and lineage of curated workshops across Norway.</p>
+          <ul class="pillar__items">
+            <li><a href="#facilitators">Facilitators <span aria-hidden="true">→</span></a></li>
+            <li><a href="#calendar">Calendar <span aria-hidden="true">→</span></a></li>
+            <li><a href="#prices">Prices <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+
+        <article class="pillar pillar--existential" data-reveal>
+          <span class="pillar__tag">03 · existential</span>
+          <h4>What grows <em>around</em>.</h4>
+          <p>The networks, the lifestyle, the adjacent practices. The breath rarely stays alone for long.</p>
+          <ul class="pillar__items">
+            <li><a href="#networks">Support networks <span aria-hidden="true">→</span></a></li>
+            <li><a href="#lifestyle">Lifestyle <span aria-hidden="true">→</span></a></li>
+            <li><a href="#exploration">Exploration <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EDUCATIONAL — Science · Videos · Courses
+         ============================================================ -->
+    <div id="educational" class="pillar-divider" data-reveal>
+      <p class="pillar-divider__eyebrow">01 · educational</p>
+      <h2 class="pillar-divider__title">What we can <em>teach</em>.</h2>
+    </div>
+
+    <!-- Nervous System / Biochemistry -->
+    <section id="science" class="science">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>nervous system &amp; biochemistry</p>
+        <h3 class="section__title" data-reveal>Three levers. Three different physiologies.</h3>
+        <p class="section__lede" data-reveal>
+          Breathwork is not one thing. Different breaths change carbon dioxide, oxygen, pH,
+          vagal tone and arousal in different ways. The map comes before the room.
+        </p>
+      </header>
+
+      <div class="science__grid">
+        <article class="science__card science__card--active" data-reveal>
+          <span class="science__tag">01 · activation</span>
+          <h4>Active breathing</h4>
+          <p>
+            Faster, fuller breathing lowers CO₂ and shifts blood pH toward respiratory alkalosis.
+            The body answers with a sympathetic surge: catecholamines climb, immune signaling shifts, perception opens.
+          </p>
+          <ul>
+            <li>Common in Holotropic, Rebirthing, Wim Hof-style and Conscious Connected formats.</li>
+            <li>Strongest evidence is for acute state-shifting and immunomodulation under controlled conditions; clinical superiority over good comparators is mixed.</li>
+            <li>Best held by trained facilitators, with screening and clear integration.</li>
+          </ul>
+        </article>
+        <article class="science__card science__card--hold" data-reveal>
+          <span class="science__tag">02 · retention</span>
+          <h4>Breath holds</h4>
+          <p>
+            Holds change the signal from chemoreceptors as CO₂ rises and oxygen gradually falls.
+            The nervous system meets pressure, stillness and the impulse to breathe. Interoceptive exposure in its purest form.
+          </p>
+          <ul>
+            <li>Used in Pranayama, apnea training, and modern CO₂-tolerance protocols (Rewire:Alchemy and adjacent).</li>
+            <li>Compelling physiology; the direct therapeutic trial base is still thin. Frame it as resilience training, not cure.</li>
+            <li>Never practice long holds in water, while driving, or without appropriate guidance.</li>
+          </ul>
+        </article>
+        <article class="science__card science__card--soft" data-reveal>
+          <span class="science__tag">03 · regulation</span>
+          <h4>Relaxed breathing</h4>
+          <p>
+            A slightly fuller inhale with a released, unforced exhale lowers effort and engages the vagus.
+            Slow breathing, especially around six breaths a minute, improves heart-rate variability and quiets arousal.
+          </p>
+          <ul>
+            <li>Useful for grounding, sleep preparation, stress recovery and entry-level practice.</li>
+            <li>Currently the breath family with the broadest evidence for stress, anxiety, sleep and autonomic regulation.</li>
+            <li>Often the safest place to begin before intense state-changing modalities.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="science__more" data-reveal>
+        <a class="btn btn--ghost" href="./science.html">Read the long-form science →</a>
+      </div>
+
+      <aside class="science__safety" data-reveal>
+        <strong>Safety first.</strong>
+        Intense breathwork is powerful and not suitable for everyone. If you are pregnant, have epilepsy,
+        cardiovascular disease, uncontrolled high blood pressure, glaucoma, recent surgery, severe asthma,
+        or significant psychiatric vulnerability, speak with a qualified clinician and facilitator before booking.
+      </aside>
+    </section>
+
+    <!-- Videos -->
+    <section id="videos" class="videos">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>free tasters</p>
+        <h3 class="section__title" data-reveal>Meet the facilitator before the room.</h3>
+        <p class="section__lede" data-reveal>
+          Short educational videos help guests understand the modality, the safety frame and the atmosphere
+          before they book. This is where facilitators can offer one or two free tasters.
+        </p>
+      </header>
+      <div class="video__grid">
+        <article class="video__card" data-reveal>
+          <div class="video__thumb"><span>6 min</span></div>
+          <p class="video__kicker">Pranayama · regulation</p>
+          <h4>How relaxed exhale practice changes state</h4>
+          <p>Sol introduces a soft daily breath for grounding before deeper yogic work.</p>
+        </article>
+        <article class="video__card" data-reveal>
+          <div class="video__thumb"><span>9 min</span></div>
+          <p class="video__kicker">Connected breath · activation</p>
+          <h4>What to expect in an active breathwork journey</h4>
+          <p>Astrid explains tingling, emotion, safety signals and integration after class.</p>
+        </article>
+        <article class="video__card" data-reveal>
+          <div class="video__thumb"><span>7 min</span></div>
+          <p class="video__kicker">Holds · resilience</p>
+          <h4>Why breath holds are not a competition</h4>
+          <p>Ivar frames CO₂ tolerance, cold exposure and why water practice needs strict safety.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="section-stub">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>structured pathways</p>
+        <h3 class="section__title" data-reveal>Three depths of learning.</h3>
+        <p class="section__lede" data-reveal>
+          Structured arcs for going deeper than a single workshop. Education, practice and facilitated self-exploration, not medical treatment.
+        </p>
+      </header>
+      <div class="stub-grid">
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__highlight">3 months</span>
+          <h4>The Introduction.</h4>
+          <p>A guided taster of the three breath families with safety screening, foundational physiology, and small held practices between live sessions. For people meeting breathwork seriously for the first time.</p>
+          <span class="stub-card__status">Opening 2026</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__highlight">6 months</span>
+          <h4>The Journey.</h4>
+          <p>A structured arc through respiratory physiology, nervous-system education, pranayama and somatic integration. Builds a steady personal practice and the literacy to support others.</p>
+          <span class="stub-card__status">Opening 2027</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__highlight">12 months</span>
+          <h4>The Practitioner Pathway.</h4>
+          <p>Deeper yogic anatomy, held integration circles, facilitator-led modules and supervised practice. Not a substitute for lineage certification; a supportive scaffolding around it.</p>
+          <span class="stub-card__status">Opening 2027</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENTIAL — Facilitators · Calendar · Prices
+         (with Lineage as the trust-signal opening, and Booking after Calendar)
+         ============================================================ -->
+    <div id="experiential" class="pillar-divider" data-reveal>
+      <p class="pillar-divider__eyebrow">02 · experiential</p>
+      <h2 class="pillar-divider__title">What you can <em>step into</em>.</h2>
+    </div>
+
+    <!-- Lineage -->
+    <section id="lineage" class="science">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>lineage</p>
+        <h3 class="section__title" data-reveal>The traditions we carry.</h3>
+        <p class="section__lede" data-reveal>
+          Every facilitator on Breathwork.no holds a recognised lineage. Holotropic Breathwork, in the direct line of Stanislav Grof, sits at the centre.
+          Rewire:Alchemy and the older slow-breath traditions hold the other two corners.
+        </p>
+      </header>
+
+      <div class="science__grid">
+        <article class="science__card science__card--active" data-reveal>
+          <span class="science__tag">grof tradition</span>
+          <h4>Holotropic Breathwork</h4>
+          <span class="lineage__formula">U2 + music + bodywork</span>
+          <p>
+            The Stanislav Grof lineage. Long, conscious-connected breath, held in pairs of journeyer and sitter, in a quiet, specific room.
+          </p>
+          <ul>
+            <li>Carried in Norway through Grof Legacy Training Nordic.</li>
+            <li>Founder Alex certifies through Grof Legacy Nordic in September 2026; works alongside Holotropic facilitator Ida Falchenberg out of Axon Klinikken.</li>
+            <li>Grof Legacy Nordic students always co-hold with a member of the Teacher Team. A non-negotiable lineage standard, honoured in how events are listed here.</li>
+          </ul>
+        </article>
+        <article class="science__card science__card--hold" data-reveal>
+          <span class="science__tag">contemporary</span>
+          <h4>Rewire:Alchemy</h4>
+          <span class="lineage__formula">U2 + U3</span>
+          <p>
+            A breath protocol built around CO₂-tolerance training, breath retention and the long edge of hypoventilation work, with structured reintegration after every intensive.
+          </p>
+          <ul>
+            <li>Held in Norway by Mats Onsum.</li>
+            <li>Often paired with pool training and group container work.</li>
+            <li>Compelling physiology in the retention tier; supervised practice required.</li>
+          </ul>
+        </article>
+        <article class="science__card science__card--soft" data-reveal>
+          <span class="science__tag">slow breath</span>
+          <h4>Outbreath traditions</h4>
+          <span class="lineage__formula">U1</span>
+          <p>
+            Older lineages drawn from yoga, somatic therapy and the slow, exhalation-focused breath traditions that anchor a lot of Nordic embodied work.
+          </p>
+          <ul>
+            <li>Held in Norway by Magnus Jonas Støre, among others.</li>
+            <li>Emphasises the released exhale, the long pause, and the surrender that follows.</li>
+            <li>The breath family with the broadest current evidence base for stress, anxiety and autonomic regulation.</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="science__safety" data-reveal>
+        <strong>The standard.</strong>
+        Every facilitator we list is in a tradition. Every Grof Legacy Nordic student who hosts on Breathwork.no co-holds with a member of the Teacher Team. A lineage requirement, not a Breathwork.no rule.
+      </aside>
+    </section>
+
+    <!-- Facilitators -->
+    <section id="facilitators" class="facilitators">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>facilitators</p>
+        <h3 class="section__title" data-reveal>The people who teach.</h3>
+        <p class="section__lede" data-reveal>
+          Each facilitator on this list has been practised with first-hand. You're meeting a teacher, not a profile.
+        </p>
+      </header>
+      <div id="facilitatorGrid" class="fac__grid"></div>
+    </section>
+
+    <!-- Calendar -->
+    <section id="calendar" class="calendar">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>the calendar</p>
+        <h3 class="section__title" data-reveal>Sessions <span class="title__amp">&amp;</span> Workshops across Norway</h3>
+        <p class="section__lede" data-reveal>
+          Curated by hand. Filter by time, by modality, or just look.
+        </p>
+      </header>
+
+      <div class="cal__controls" role="toolbar" aria-label="Filter sessions">
+        <div class="cal__tabs" role="tablist">
+          <button class="cal__tab is-active" data-filter="upcoming" role="tab" aria-selected="true">Upcoming</button>
+          <button class="cal__tab" data-filter="today" role="tab" aria-selected="false">Today</button>
+          <button class="cal__tab" data-filter="past" role="tab" aria-selected="false">Past</button>
+          <button class="cal__tab" data-filter="all" role="tab" aria-selected="false">All</button>
+        </div>
+        <div class="cal__filters">
+          <div class="cal__type">
+            <label for="cityFilter" class="sr-only">Filter by city</label>
+            <select id="cityFilter" aria-label="Filter by city">
+              <option value="all">All cities</option>
+            </select>
+          </div>
+          <div class="cal__type">
+            <label for="typeFilter" class="sr-only">Filter by breathwork type</label>
+            <select id="typeFilter" aria-label="Filter by breathwork type">
+              <option value="all">All modalities</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="eventGrid" class="cal__grid" aria-live="polite"></div>
+
+      <p id="eventEmpty" class="cal__empty" hidden>Nothing here yet. Try another filter, or <a href="#submit">host the next one</a>.</p>
+    </section>
+
+    <!-- Booking Journey -->
+    <section id="booking" class="booking">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>start to end</p>
+        <h3 class="section__title" data-reveal>Book here. Arrive prepared. Keep practicing.</h3>
+        <p class="section__lede" data-reveal>
+          Facilitators teach at studios, retreat spaces or their own rooms. Breathwork.no keeps the booking,
+          ticket, preparation note and follow-up in one place.
+        </p>
+      </header>
+      <div class="booking__steps">
+        <article data-reveal>
+          <span>01</span>
+          <h4>Unified checkout</h4>
+          <p>Guests reserve through Breathwork.no, while the event remains linked to the host calendar and venue.</p>
+        </article>
+        <article data-reveal>
+          <span>02</span>
+          <h4>Ticket &amp; confirmation</h4>
+          <p>A clean confirmation email, calendar file and ticket page tell the guest exactly where to go.</p>
+        </article>
+        <article data-reveal>
+          <span>03</span>
+          <h4>Preparation</h4>
+          <p>Facilitators can add a short video or written preparation note for the exact class booked.</p>
+        </article>
+        <article data-reveal>
+          <span>04</span>
+          <h4>Return path</h4>
+          <p>Follow-up emails offer integration notes and a discount for the next class.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section id="prices" class="section-stub">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>at a glance</p>
+        <h3 class="section__title" data-reveal>Prices.</h3>
+        <p class="section__lede" data-reveal>
+          Most Breathwork.no sessions land between kr 200 and kr 900. Workshops and pool intensives go higher;
+          multi-day urban retreats sit around kr 3 600. Exact prices live on each event card in the calendar.
+        </p>
+      </header>
+      <div class="stub-grid">
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__highlight">kr 200–400</span>
+          <h4>Practices</h4>
+          <p>Weekly circles, drop-in evenings, slow-breath sessions. The places to begin.</p>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__highlight">kr 500–900</span>
+          <h4>Workshops</h4>
+          <p>Half-day workshops, intensive single sessions, retention training and group conscious-connected breath arcs.</p>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__highlight">kr 1 800+</span>
+          <h4>Retreats</h4>
+          <p>Full-day and multi-day workshops, pool intensives, residential and urban retreats with co-held containers.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXISTENTIAL — Support Networks · Lifestyle · Exploration
+         ============================================================ -->
+    <div id="existential" class="pillar-divider" data-reveal>
+      <p class="pillar-divider__eyebrow">03 · existential</p>
+      <h2 class="pillar-divider__title">What grows <em>around</em>.</h2>
+    </div>
+
+    <!-- Support Networks -->
+    <section id="networks" class="section-stub">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>support networks</p>
+        <h3 class="section__title" data-reveal>Breath rarely lands alone.</h3>
+        <p class="section__lede" data-reveal>
+          The integration circles, somatic peer groups and conversation rooms where the work continues between sessions.
+        </p>
+      </header>
+      <div class="stub-grid">
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">held conversation</span>
+          <h4>Integration circles</h4>
+          <p>Quiet rooms after workshops where what came up gets named, written and given time.</p>
+          <span class="stub-card__status">Listings coming</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">peer practice</span>
+          <h4>Somatic peer groups</h4>
+          <p>Small regular groups working with body and breath together. Trauma-informed, slow.</p>
+          <span class="stub-card__status">Listings coming</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">slow questions</span>
+          <h4>Conversation rooms</h4>
+          <p>In-person and online conversations for the slower questions.</p>
+          <span class="stub-card__status">Listings coming</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lifestyle -->
+    <section id="lifestyle" class="section-stub">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>lifestyle</p>
+        <h3 class="section__title" data-reveal>What holds the practice.</h3>
+        <p class="section__lede" data-reveal>
+          A breath practice without context does not last. Sleep, food, movement, time outside, time in silence. What surrounds the practice is what holds it.
+        </p>
+      </header>
+      <div class="stub-grid">
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">circadian</span>
+          <h4>Sleep &amp; light</h4>
+          <p>The most reliable lever for the rest of the practice. Short primers landing soon.</p>
+          <span class="stub-card__status">Primer coming</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">body</span>
+          <h4>Movement &amp; bodywork</h4>
+          <p>Yoga, somatic dance, cranio-sacral and embodied training. What to do with the body between sessions.</p>
+          <span class="stub-card__status">Primer coming</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">environment</span>
+          <h4>Food, nature, silence</h4>
+          <p>Small habits that keep the nervous system flexible. Light touch, not rules.</p>
+          <span class="stub-card__status">Primer coming</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Exploration -->
+    <section id="exploration" class="section-stub">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>exploration</p>
+        <h3 class="section__title" data-reveal>Other doorways nearby.</h3>
+        <p class="section__lede" data-reveal>
+          Studios, practitioners and retreats that sit around the breath.
+          A growing network across Norway.
+        </p>
+      </header>
+      <div class="stub-grid">
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">studios &amp; spaces</span>
+          <h4>Yoga &amp; embodied training</h4>
+          <p>Yoga studios, somatic training centres and embodied movement spaces around Oslo and beyond.</p>
+          <span class="stub-card__status">Network forming</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">adjacent practice</span>
+          <h4>Practitioners</h4>
+          <p>Cranio-sacral therapists, somatic psychotherapists and adjacent practitioners working alongside the breath.</p>
+          <span class="stub-card__status">Network forming</span>
+        </article>
+        <article class="stub-card" data-reveal>
+          <span class="stub-card__tag">longer arcs</span>
+          <h4>Retreats</h4>
+          <p>Longer-form arcs out of the everyday. Fjord, forest and silence. Trusted hosts, careful framing.</p>
+          <span class="stub-card__status">Network forming</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Submit / Host -->
+    <section id="submit" class="submit">
+      <div class="submit__inner">
+        <p class="eyebrow" data-reveal>host a session</p>
+        <h3 class="section__title" data-reveal>Are you a facilitator?</h3>
+        <p class="section__lede" data-reveal>
+          Breathwork.no is a collective. We list only the facilitators we would send our own family to.
+          Share your practice, your lineage, and the sessions you would like to offer.
+        </p>
+        <form id="submitForm" class="form" novalidate>
+          <div class="form__row">
+            <label>Your name<input required name="name" autocomplete="name" placeholder="Lotus Hansen" /></label>
+            <label>Email<input required type="email" name="email" autocomplete="email" placeholder="you@breathe.no" /></label>
+          </div>
+          <fieldset class="form__path">
+            <legend>Your path</legend>
+            <label class="form__radio">
+              <input type="radio" name="path" value="grof-student" />
+              <span>I'm a Grof Legacy Training Nordic student</span>
+            </label>
+            <label class="form__radio">
+              <input type="radio" name="path" value="grof-teacher" />
+              <span>I'm a Grof Teacher / certified Holotropic facilitator</span>
+            </label>
+            <label class="form__radio">
+              <input type="radio" name="path" value="other-lineage" />
+              <span>I'm in another recognised lineage</span>
+            </label>
+          </fieldset>
+          <div class="form__cohost" id="formCohost" hidden>
+            <p class="form__note">
+              Grof Legacy Nordic students always co-hold with a member of the Teacher Team, by lineage requirement. Who from the Teacher Team will be co-holding your sessions?
+            </p>
+            <label>Co-holding teacher<input name="cohost" placeholder="Teacher name" /></label>
+          </div>
+          <div class="form__row">
+            <label>Modality
+              <select name="modality">
+                <option>Holotropic (Grof tradition)</option>
+                <option>Rewire:Alchemy</option>
+                <option>Outbreath / Slow breath</option>
+                <option>Conscious Connected Breathing</option>
+                <option>Pranayama</option>
+                <option>Wim Hof Method</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Lineage / training<input name="lineage" placeholder="e.g. Grof Legacy Training Nordic, Leonard Orr, Rewire:Alchemy…" /></label>
+          </div>
+          <label>Short bio
+            <textarea name="bio" rows="4" placeholder="Who do you serve, and what lives through your sessions?"></textarea>
+          </label>
+          <div class="form__cta">
+            <button class="btn btn--primary" type="submit">Send application</button>
+            <span id="submitStatus" class="form__status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact / launch -->
+    <section id="contact" class="contact">
+      <div class="contact__inner">
+        <div>
+          <p class="eyebrow" data-reveal>breathwork.no</p>
+          <h3 class="section__title" data-reveal>Add your practice to Breathwork.no.</h3>
+        </div>
+        <div class="contact__panel" data-reveal>
+          <p>
+            We're onboarding facilitators, venues and partners across Norway.
+            If you host sessions, run workshops or want to collaborate,
+            start a conversation here.
+          </p>
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="mailto:hello@breathwork.no?subject=Breathwork.no%20launch">hello@breathwork.no</a>
+            <a class="btn btn--ghost" href="#calendar">Explore sessions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot__inner">
+        <div class="foot__brand">
+          <span class="nav__mark" aria-hidden="true"></span>
+          <span>Breathwork<span class="nav__dot">.</span>no</span>
+          <p>Norway · Earth · 2026</p>
+        </div>
+        <nav class="foot__links" aria-label="Footer">
+          <a href="#educational">Educational</a>
+          <a href="#experiential">Experiential</a>
+          <a href="#existential">Existential</a>
+          <a href="#submit">Host</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <p class="foot__fine">
+          Breathe consciously. Practice with qualified facilitators. Breathwork is powerful.
+          If you have a heart condition, epilepsy, or are pregnant, consult your practitioner first.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Event detail modal -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__card" role="document">
+      <button class="modal__close" data-close aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </article>
+  </div>
+
+  <script src="./data/events.js"></script>
+  <script src="./scripts/stars.js"></script>
+  <script src="./scripts/portal.js"></script>
+  <script src="./scripts/calendar.js"></script>
+  <script src="./scripts/app.js"></script>
+</body>
+</html>
